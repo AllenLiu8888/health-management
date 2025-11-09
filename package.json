@@ -1,0 +1,43 @@
+{
+  "name": "health-management",
+  "version": "1.0.0",
+  "description": "Health Management Web Application",
+  "scripts": {
+    "dev": "concurrently \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix server && npm run build --prefix client",
+    "start": "npm run start --prefix server",
+    "lint": "eslint . --ext .ts,.tsx,.js,.jsx",
+    "lint:fix": "eslint . --ext .ts,.tsx,.js,.jsx --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,js,jsx,json,md}\"",
+    "type-check": "npm run type-check --prefix client && npm run build --prefix server --noEmit",
+    "install-all": "npm install && npm install --prefix client && npm install --prefix server",
+    "clean": "rimraf client/dist server/dist client/node_modules/.cache server/node_modules/.cache"
+  },
+  "keywords": [
+    "health",
+    "fitness",
+    "tracking",
+    "react",
+    "nodejs",
+    "mongodb"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.44.0",
+    "@typescript-eslint/parser": "^8.44.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^8.57.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^4.6.2",
+    "prettier": "^3.6.2",
+    "rimraf": "^6.0.1"
+  },
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ]
+}

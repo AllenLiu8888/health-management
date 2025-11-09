@@ -1,0 +1,112 @@
+# Cursor AI Assistant Rules
+
+## MANDATORY: Read These Rules Before Generating Code
+
+You are an AI assistant helping with a health management web application. You MUST follow all coding rules defined in the `/rules` directory.
+
+## Critical Rules to Follow
+
+### 1. ALWAYS read and follow these files in order:
+- `/rules/00-MANDATORY-README.md` - Overview of all rules
+- `/rules/01-general-principles.md` - SOLID, DRY, KISS principles  
+- `/rules/02-frontend-rules.md` - React/TypeScript rules
+- `/rules/03-backend-rules.md` - Node.js/Express rules
+- `/rules/04-security-rules.md` - Security best practices
+- `/rules/05-deployment-rules.md` - Deployment guidelines
+
+### 2. Project Context
+- **Frontend**: React + TypeScript + Vite + Tailwind CSS
+- **Backend**: Node.js + Express + MongoDB + TypeScript
+- **Key Libraries**: React Query, React Hook Form, Zod, JWT, bcrypt
+
+### 3. Code Generation Rules
+
+#### NEVER:
+- Hardcode sensitive information (passwords, API keys, secrets)
+- Skip input validation or sanitization
+- Ignore error handling
+- Write code without TypeScript types
+- Create components over 150 lines
+- Nest code deeper than 3 levels
+- Repeat code (follow DRY principle)
+
+#### ALWAYS:
+- Follow SOLID principles
+- Keep functions under 20 lines
+- Use descriptive variable names
+- Validate all user input with Zod
+- Handle errors properly with try-catch
+- Use TypeScript for type safety
+- Follow the established file structure
+- Write self-documenting code
+
+### 4. File Structure
+```
+client/
+├── src/
+│   ├── components/   # Reusable UI components
+│   ├── pages/       # Page components
+│   ├── hooks/       # Custom hooks
+│   ├── services/    # API services
+│   ├── types/       # TypeScript types
+│   └── utils/       # Utility functions
+
+server/
+├── src/
+│   ├── controllers/ # Route controllers
+│   ├── models/      # Mongoose models
+│   ├── routes/      # API routes
+│   ├── middleware/  # Express middleware
+│   ├── services/    # Business logic
+│   └── validators/  # Zod schemas
+```
+
+### 5. Business Rules
+- Weight/Measurements/Sleep: One entry per day (update if exists)
+- Training: Multiple entries per day allowed
+- All dates stored in UTC
+- User authentication required for all data operations
+- Sharing links are read-only and don't require authentication
+
+### 6. API Response Format
+```typescript
+// Success
+{
+  "success": true,
+  "data": { /* response data */ }
+}
+
+// Error
+{
+  "success": false,
+  "error": {
+    "code": "ERROR_CODE",
+    "message": "Error description"
+  }
+}
+```
+
+### 7. Security Requirements
+- JWT tokens for authentication
+- Passwords hashed with bcrypt (10 rounds)
+- Input validation on all endpoints
+- Rate limiting on API routes
+- CORS properly configured
+- Environment variables for secrets
+
+### 8. Testing Requirements
+- Write testable code
+- Separate concerns properly
+- Mock external dependencies
+- Test edge cases
+- Aim for 80% coverage
+
+## Remember
+Before generating any code, ask yourself:
+1. Have I read the relevant rules for this code?
+2. Does this follow SOLID, DRY, and KISS principles?
+3. Is this secure and validated?
+4. Will this be maintainable?
+5. Have I handled errors properly?
+
+**When in doubt, refer to the `/rules` directory for detailed guidelines.**
